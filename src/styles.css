@@ -1,0 +1,179 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-neon: var(--neon);
+  --color-neon-soft: var(--neon-soft);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Dark by default — Coregrains is a dark brand */
+  --background: oklch(0.14 0.005 260);
+  --foreground: oklch(0.98 0.005 260);
+
+  --surface: oklch(0.18 0.006 260);
+  --surface-2: oklch(0.22 0.008 260);
+
+  --card: oklch(0.18 0.006 260);
+  --card-foreground: oklch(0.98 0.005 260);
+  --popover: oklch(0.18 0.006 260);
+  --popover-foreground: oklch(0.98 0.005 260);
+
+  /* Neon green accent — matches logo */
+  --neon: oklch(0.88 0.24 130);
+  --neon-soft: oklch(0.88 0.24 130 / 0.15);
+
+  --primary: oklch(0.88 0.24 130);
+  --primary-foreground: oklch(0.14 0.005 260);
+
+  --secondary: oklch(0.24 0.008 260);
+  --secondary-foreground: oklch(0.98 0.005 260);
+
+  --muted: oklch(0.24 0.008 260);
+  --muted-foreground: oklch(0.68 0.01 260);
+
+  --accent: oklch(0.24 0.008 260);
+  --accent-foreground: oklch(0.98 0.005 260);
+
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0.005 260);
+
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.1);
+  --ring: oklch(0.88 0.24 130 / 0.5);
+
+  --gradient-hero: radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.88 0.24 130 / 0.12), transparent 60%);
+  --gradient-glow: radial-gradient(circle at 50% 50%, oklch(0.88 0.24 130 / 0.35), transparent 70%);
+  --shadow-neon: 0 0 40px oklch(0.88 0.24 130 / 0.35);
+  --shadow-card: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 20px 40px -20px oklch(0 0 0 / 0.5);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    /* Full-page 180deg gradient: navy at top (under the navbar), teal at the
+       midpoint (around the hero), back to navy at the bottom (footer). Painted
+       on body (not fixed/viewport-sized), so it stretches across the whole
+       document height on every page and shifts smoothly as you scroll. */
+    background-image: linear-gradient(180deg, #031E47 0%, #147476 50%, #031E47 100%);
+    background-repeat: no-repeat;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility neon-text {
+  color: var(--neon);
+  text-shadow: 0 0 24px oklch(0.88 0.24 130 / 0.5);
+}
+
+@utility neon-border {
+  border: 1px solid oklch(0.88 0.24 130 / 0.4);
+  box-shadow: 0 0 24px oklch(0.88 0.24 130 / 0.15), inset 0 0 24px oklch(0.88 0.24 130 / 0.05);
+}
+
+@utility card-surface {
+  background: linear-gradient(180deg, oklch(0.2 0.006 260 / 0.8), oklch(0.16 0.006 260 / 0.8));
+  border: 1px solid oklch(1 0 0 / 0.06);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(oklch(1 0 0 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle film-grain overlay so flat dark sections don't read as a flat AI template */
+.grain-overlay {
+  position: relative;
+}
+.grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes flow-pulse {
+  0%, 100% { opacity: 0.35; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.08); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(12px, -14px); }
+}
+
+@keyframes glow-breathe {
+  0%, 100% { box-shadow: 0 0 16px var(--neon-soft); }
+  50% { box-shadow: 0 0 32px oklch(0.88 0.24 130 / 0.4); }
+}
+
+@utility flow-connector {
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--neon), transparent);
+  animation: flow-pulse 2.4s ease-in-out infinite;
+}
+
+@utility drift-slow {
+  animation: drift 9s ease-in-out infinite;
+}
+
+@utility glow-breathe {
+  animation: glow-breathe 2.8s ease-in-out infinite;
+}
